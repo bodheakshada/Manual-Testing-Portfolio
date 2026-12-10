@@ -1,0 +1,36 @@
+# Login Page – Test Cases
+
+| Test Case ID | Test Scenario | Test Steps | Test Data | Expected Result | Status |
+|---|---|---|---|---|---|
+| TC01 | Login with valid credentials | Enter valid username and password; click Login | Valid credentials | User should successfully log in | Not Run |
+| TC02 | Login with invalid username | Enter invalid username and valid password; click Login | Invalid username | Appropriate error message should appear | Not Run |
+| TC03 | Login with invalid password | Enter valid username and invalid password; click Login | Invalid password | Appropriate error message should appear | Not Run |
+| TC04 | Login with both fields empty | Click Login without entering details | Blank fields | Required field validation should appear | Not Run |
+| TC05 | Login with empty username | Enter password and click Login | Blank username | Username validation should appear | Not Run |
+| TC06 | Login with empty password | Enter username and click Login | Blank password | Password validation should appear | Not Run |
+| TC07 | Verify password masking | Enter a password in the password field | Sample password | Password should be masked | Not Run |
+| TC08 | Enter special characters | Enter special characters in input fields | !@#$%^&* | Application should handle inputs correctly | Not Run |
+| TC09 | Enter spaces before and after username | Enter username with leading and trailing spaces | " testuser " | Input should be handled according to requirements | Not Run |
+| TC10 | Click Login multiple times | Click Login repeatedly | Valid credentials | Application should not create duplicate or unexpected login actions | Not Run |
+
+## Test Execution Notes
+
+- Not Run: Testing has not started.
+- Pass: Actual result matches expected result.
+- Fail: Actual result differs from expected result.
+- Blocked: Testing cannot continue because of an issue or dependency.
+
+## Defect Reporting Template
+
+| Field | Details |
+|---|---|
+| Bug ID | BUG001 |
+| Bug Title | Brief description of the issue |
+| Module | Login |
+| Severity | High / Medium / Low |
+| Priority | High / Medium / Low |
+| Steps to Reproduce | Mention exact steps |
+| Expected Result | What should happen |
+| Actual Result | What actually happened |
+| Status | Open |
+
