@@ -1,0 +1,59 @@
+1. Positive boundary testing
+Positive boundary testing verifies valid inputs at the minimum and maximum permitted limits.
+
+Example requirements (assumed):
+- Email: Maximum 50 characters.
+- Password: Minimum 8 characters.
+- Password: Maximum 16 characters.
+TC ID	Boundary scenario	Test data	Expected result
+PB_001	Enter email with minimum valid length	Valid minimum-length email	Accepted
+PB_002	Enter email with maximum allowed length	50 characters	Accepted
+PB_003	Enter password with minimum allowed length	8 characters	Accepted
+PB_004	Enter password with maximum allowed length	16 characters	Accepted
+PB_005	Enter password with special characters at minimum length	Abc@1234	Accepted if policy permits
+PB_006	Enter password with numbers and alphabets at maximum length	16 characters	Accepted if policy permits
+PB_007	Login using valid credentials at allowed limits	Valid email + 16-character password	Login successful
+2. Negative boundary testing
+Negative boundary testing verifies inputs immediately below the minimum and immediately above the maximum permitted limits.
+TC ID	Boundary scenario	Test data	Expected result
+NB_001	Enter password one character below minimum	7 characters	Rejected
+NB_002	Enter password one character above maximum	17 characters	Rejected
+NB_003	Enter email exceeding maximum length	51 characters	Rejected or handled as specified
+NB_004	Enter password with zero characters	Blank	Mandatory validation
+NB_005	Enter password with only spaces	Spaces	Rejected
+NB_006	Enter email with one character below the valid minimum	Invalid short email	Rejected
+NB_007	Enter extremely long email	500 characters	Safely handled
+NB_008	Paste an extremely long password	500 characters	Safely handled
+NB_009	Enter password with unsupported characters	Unsupported input	Rejected if prohibited by requirements
+3. Boundary value analysis – practical example
+Assume the password length requirement is 8–16 characters.
+Password boundary testing
+8 – 16
+Allowed password length in this example
+7
+Invalid
+Below minimum
+8
+Valid
+Minimum
+9
+Valid
+Minimum + 1
+15
+Valid
+Maximum - 1
+16
+Valid
+Maximum
+17
+Invalid
+Above maximum
+4. Complete boundary test data
+For an 8–16 character password requirement, use these six test values:
+Test value	Length	Expected
+Abc@123	7	Invalid
+Abc@1234	8	Valid
+Abc@12345	9	Valid
+Abc@12345678901	15	Valid
+Abc@123456789012	16	Valid
+Abc@1234567890123	17	Invalid
